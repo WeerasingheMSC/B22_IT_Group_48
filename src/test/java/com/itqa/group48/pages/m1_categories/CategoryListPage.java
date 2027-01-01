@@ -42,7 +42,10 @@ public class CategoryListPage extends BasePage {
 
     public void search(String term) {
         page.locator("#search").fill(term);
-        page.locator("#filter-form [type=submit]").click();
+        page.waitForResponse(
+                res -> res.url().contains("search="),
+                () -> page.locator("#filter-form [type=submit]").click()
+        );
         waitForNetworkIdle();
         waitForTableReady();
     }
