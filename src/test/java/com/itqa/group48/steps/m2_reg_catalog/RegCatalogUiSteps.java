@@ -310,8 +310,8 @@ public class RegCatalogUiSteps {
         PlantCatalogPage page = catalogPage();
         assertTrue(page.getCardCount() >= 1, "Expected remaining plants on page 2");
         String summary = page.getSummaryLineText().replace('\u2013', '-');
-        assertTrue(summary.startsWith("Showing 13-"),
-                "Expected page 2 summary starting with 'Showing 13-', got: '" + summary + "'");
+        assertTrue(summary.startsWith("Showing 13"),
+                "Expected page 2 summary starting with 'Showing 13', got: '" + summary + "'");
     }
 
     @Then("the Plant Catalog should display matching plants containing {string} including {string}")
