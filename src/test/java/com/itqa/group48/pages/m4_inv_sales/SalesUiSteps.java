@@ -1,4 +1,4 @@
-package com.itqa.group48.steps.m4_inv_sales;
+package com.itqa.group48.pages.m4_inv_sales;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.itqa.group48.api.ApiClientHelper;
