@@ -9,7 +9,7 @@ import com.microsoft.playwright.options.WaitForSelectorState;
 import java.util.List;
 
 /**
- * Page object for the Client Registration screen (/client/register).
+ * Page object for the Client Registration screen new comment (/client/register).
  */
 public class ClientRegistrationPage extends BasePage {
 
