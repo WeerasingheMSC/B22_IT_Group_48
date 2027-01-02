@@ -8,13 +8,12 @@ import org.junit.platform.suite.api.Suite;
 import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 
 /**
- * JUnit 5 suite executing all Module 2 (Registration, Category Lookup & Client Catalog) API and UI scenarios.
- * Intentionally ends in "Suite" so default mvn test runs AllModulesRunnerTest once
- * without double-executing Module 2, while -Dtest=M2RegCatalogSuite runs M2 on demand.
+ * JUnit 5 suite executing all Module 3 (Admin Plant Management) API and UI scenarios.
+ * Ends in "Suite" so AllModulesRunnerTest executes it without double-running during default mvn test.
  */
 @Suite
 @IncludeEngines("cucumber")
-@SelectClasspathResource("features/m2_reg_catalog")
+@SelectClasspathResource("features/m3_plants")
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.itqa.group48.hooks,com.itqa.group48.steps")
-public class M2RegCatalogSuite {
+public class M3PlantSuite {
 }

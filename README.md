@@ -80,3 +80,10 @@ Failed `@ui` scenarios automatically attach full-page PNG screenshots to the Cuc
    ```
 3. Implement your `.feature` files, page objects, step definitions, and module runner under your module package (`m1_categories` .. `m6_purchasing`).
 4. Verify your tests locally and open a Pull Request into `dev`.
+
+## CI/CD Pipeline (GitHub Actions)
+
+The repository includes `.github/workflows/ci.yml`, which runs automatically on every push and Pull Request targeting `dev` or `main`:
+
+1. **Build and Cucumber Dry-Run**: Compiles the Java 21 test suite and verifies all Gherkin feature steps bind cleanly without duplicates or missing definitions.
+2. **Full E2E Regression (MySQL + Playwright)**: Spins up a MySQL 8.0 service container, downloads `qa-training-app.jar` from GitHub Release `app-v2.2`, starts the app on `http://127.0.0.1:8080`, runs the headless Playwright regression suite (`not @known-bug`), audits `@known-bug` scenarios, and uploads `regression.html` and `known-bugs.html` as workflow artifacts.
